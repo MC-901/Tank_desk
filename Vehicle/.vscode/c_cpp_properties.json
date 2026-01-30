@@ -3,11 +3,11 @@
         {
             "name": "Target 1",
             "includePath": [
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\Chassis\\Start",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\Chassis\\Library",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\Chassis\\User",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\Chassis\\System",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\Chassis\\Hardware",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\Vehicle\\Start",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\Vehicle\\Library",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\Vehicle\\User",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\Vehicle\\System",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\Vehicle\\Hardware",
                 "D:\\Keil_v5\\ARM\\ARMCC\\include",
                 "D:\\Keil_v5\\ARM\\ARMCC\\include\\rw"
             ],
