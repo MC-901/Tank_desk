@@ -3,11 +3,11 @@
         {
             "name": "Target 1",
             "includePath": [
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\RemoteComtrol\\Start",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\RemoteComtrol\\Library",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\RemoteComtrol\\User",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\RemoteComtrol\\System",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\RemoteComtrol\\Hardware",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\Start",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\Library",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\User",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\System",
+                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\Hardware",
                 "D:\\Keil_v5\\ARM\\ARMCC\\include",
                 "D:\\Keil_v5\\ARM\\ARMCC\\include\\rw"
             ],

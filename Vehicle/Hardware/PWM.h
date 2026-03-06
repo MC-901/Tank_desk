@@ -2,7 +2,7 @@
 #define __PWM_H
 
 void PWM_Init(void);
-void PWM_SetCompare2(uint16_t Compare);  // 电机1 PWM
-void PWM_SetCompare1(uint16_t Compare);  // 电机2 PWM (改为CH1，引脚PA6)
+void PWM_SetCompare1(uint16_t Compare);  // 电机 1 PWM (TIM2_CH1, PA0)
+void PWM_SetCompare2(uint16_t Compare);  // 电机 2 PWM (TIM2_CH2, PA1)
 
 #endif

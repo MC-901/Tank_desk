@@ -704,14 +704,24 @@
               <FilePath>.\Hardware\Motor.h</FilePath>
             </File>
             <File>
-              <FileName>SerialRX.c</FileName>
+              <FileName>NRF24L01.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Hardware\SerialRX.c</FilePath>
+              <FilePath>.\Hardware\NRF24L01.c</FilePath>
             </File>
             <File>
-              <FileName>SerialRx.h</FileName>
+              <FileName>NRF24L01.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Hardware\SerialRx.h</FilePath>
+              <FilePath>.\Hardware\NRF24L01.h</FilePath>
+            </File>
+            <File>
+              <FileName>Timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Hardware\Timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>Timer.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Hardware\Timer.h</FilePath>
             </File>
           </Files>
         </Group>

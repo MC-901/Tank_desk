@@ -1,51 +1,92 @@
-// main.c
-#include "stm32f10x.h"                  // Device header
-#include "Delay.h"
+#include "stm32f10x.h"
+#include "Timer.h"
 #include "OLED.h"
-#include "Serial.h"
 #include "Joy.h"
+#include "nrf24l01.h"
 
 int main(void)
 {
-    /*模块初始化*/
-    OLED_Init();        // OLED初始化
+    SystemInit();
+    Timer_Init();
+    OLED_Init();
+    OLED_Clear();
     
-    // 显示校准提示
-    OLED_ShowString(1, 1, "Calibrating...");
-    OLED_ShowString(2, 1, "Keep Joystick");
-    OLED_ShowString(3, 1, "at CENTER!");
-    Delay_ms(2000);     // 等待2秒让用户将摇杆置于中心位置
+    // 初始化摇杆
+    Joy_Init();
     
-    Joy_Init();         // 摇杆初始化（包含动态校准）
+    // 初始化 NRF24L01（发送模式）
+    NRF24L01_Init();
+    NRF24L01_SetMode(NRF_MODE_TX);
     
-    /*显示静态字符串*/
-    OLED_ShowString(1, 1, "Joystick Data:");
+    // 显示状态
+    OLED_ShowString(1, 1, "NRF24L01 TX");
+    OLED_ShowString(2, 1, "Sending...");
     
-    /*串口初始化*/
-    Serial_Init();      // 串口初始化
+    uint32_t last_send_time = 0;
+    uint8_t send_count = 0;
+    uint8_t send_ok = 0;
+    uint8_t send_fail = 0;
+    uint8_t data[8];
     
-    JoystickData_t joy_data;
+    // 配置 GPIOC13 为 LED
+    RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOC, ENABLE);
+    GPIO_InitTypeDef GPIO_InitStructure;
+    GPIO_InitStructure.GPIO_Pin = GPIO_Pin_13;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_Init(GPIOC, &GPIO_InitStructure);
     
-    while (1)
+    while(1)
     {
         // 读取摇杆数据
-        joy_data = Joy_GetData();
+        JoystickData_t joy_data = Joy_GetData();
         
-        // 显示摇杆数据
-        Joy_DisplayData(&joy_data);
+        // 打包数据（8 字节）
+        // 将 -1000~1000 映射到 0~255
+        data[0] = (uint8_t)((joy_data.x + 1000) * 255 / 2000);  // X 轴
+        data[1] = (uint8_t)((joy_data.y + 1000) * 255 / 2000);  // Y 轴
+        data[2] = joy_data.sw;                                   // 按键
+        data[3] = send_count;                                    // 发送计数
+        data[4] = 0x00;
+        data[5] = 0x00;
+        data[6] = 0x00;
+        data[7] = 0x00;
         
-        // 发送摇杆数据到另一个C8T6
-        Serial_SendJoystickData(joy_data.x, joy_data.y, joy_data.sw);
+        // 显示摇杆原始值
+        OLED_ShowString(3, 1, "X:      ");
+        OLED_ShowNum(3, 3, data[0], 3);
         
-        // 延时一段时间
-        Delay_ms(50);  // 减少发送频率，避免数据过多 
+        OLED_ShowString(4, 1, "Y:      ");
+        OLED_ShowNum(4, 3, data[1], 3);
         
-        // 如果有串口数据，则继续处理（保留原有功能）
-        if (Serial_GetRxFlag() == 1)
-        {
-            uint8_t RxData = Serial_GetRxData();     // 获取串口接收的数据
-            Serial_SendByte(RxData);                 // 串口将收到的数据回传回去，用于测试
-            OLED_ShowHexNum(8, 8, RxData, 2);       // 在屏幕底部显示串口接收的数据
+        // 定时发送（每 50ms）
+        if(Timer_GetTick() - last_send_time >= 50) {
+            last_send_time = Timer_GetTick();
+            
+            // 发送数据
+            if(NRF24L01_Transmit(data, 8)) {
+                send_ok++;
+            } else {
+                send_fail++;
+            }
+            
+            send_count++;
+            
+            // 显示发送状态
+            OLED_ShowString(5, 1, "OK:     ");
+            OLED_ShowNum(5, 4, send_ok, 3);
+            
+            OLED_ShowString(6, 1, "FAIL:   ");
+            OLED_ShowNum(6, 4, send_fail, 3);
         }
+        
+        // LED 闪烁
+        if(Timer_GetTick() % 200 < 100) {
+            GPIO_SetBits(GPIOC, GPIO_Pin_13);
+        } else {
+            GPIO_ResetBits(GPIOC, GPIO_Pin_13);
+        }
+        
+        Timer_Delay_ms(10);
     }
 }
