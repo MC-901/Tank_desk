@@ -3,13 +3,11 @@
         {
             "name": "Target 1",
             "includePath": [
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\Start",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\Library",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\User",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\System",
-                "c:\\Users\\MCand\\Desktop\\Code\\Keil5_project\\32\\All_terrain_vehicle\\RemoteComtrol\\Hardware",
-                "D:\\Keil_v5\\ARM\\ARMCC\\include",
-                "D:\\Keil_v5\\ARM\\ARMCC\\include\\rw"
+                "d:\\Desktop\\Code\\Keil5_project\\32\\Tank_desk\\RemoteComtrol\\Start",
+                "d:\\Desktop\\Code\\Keil5_project\\32\\Tank_desk\\RemoteComtrol\\Library",
+                "d:\\Desktop\\Code\\Keil5_project\\32\\Tank_desk\\RemoteComtrol\\User",
+                "d:\\Desktop\\Code\\Keil5_project\\32\\Tank_desk\\RemoteComtrol\\System",
+                "d:\\Desktop\\Code\\Keil5_project\\32\\Tank_desk\\RemoteComtrol\\Hardware"
             ],
             "defines": [
                 "USE_STDPERIPH_DRIVER",
